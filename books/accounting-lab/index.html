@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>회계학습 · 조건 실험실</title>
+<style>
+:root{--paper:#f4f2eb;--white:#fffdf8;--ink:#172820;--dim:#4b6054;--line:#dce3d9;--green:#164d38;--mint:#e6f1e6;--gold:#f6e9c7;--warn:#8a3c2d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--green);text-underline-offset:3px}button,textarea,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a4671c;outline-offset:3px}.wrap{max-width:1060px;margin:auto;padding:0 clamp(14px,4vw,44px)}header{background:#142e24;color:#f7f9ed;padding:22px 0 34px}header p{color:#cfddcd;margin:6px 0 0;max-width:620px}header .eyebrow{color:#c7e198}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,7vw,3.7rem);letter-spacing:-.055em;line-height:1.1;margin:.33em 0}h2{font-size:clamp(1.52rem,4.6vw,2.4rem);letter-spacing:-.035em;line-height:1.24;margin:.34em 0}h3{font-size:1.05rem;margin:0 0 8px}.eyebrow{font-size:.76rem;letter-spacing:.13em;font-weight:800;color:var(--green)}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;margin:22px 0}.rail{align-self:start}.nav{display:grid;gap:7px;margin:10px 0}.btn,.nav button,select{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:10px 12px;min-height:46px}.nav button{text-align:left;display:flex;gap:8px;align-items:center}.nav button[aria-current="step"],.btn.selected,.btn.primary{background:var(--green);color:white;border-color:var(--green)}.nav .n{font-variant-numeric:tabular-nums;font-size:.8rem;min-width:1.5em}.nav .done{margin-left:auto}.card{background:var(--white);padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:23px;min-width:0;box-shadow:0 6px 25px #1728200a}.lead{margin:7px 0 14px}.assume,.muted{color:var(--dim);font-size:.88rem}.assume{border-left:3px solid #b2c9b3;padding-left:10px;margin:0 0 16px}.controls{padding:12px;background:#edf2eb;border-radius:15px;margin:12px 0}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices .btn{font-size:.92rem}.field{margin:0 0 12px}.field:last-child{margin:0}.field label,.field-title{display:block;font-weight:750;margin:0 0 4px}.rangebox{display:grid;grid-template-columns:minmax(0,1fr) 3.6em;align-items:center;gap:8px}input[type=range]{width:100%;min-height:36px;margin:0;accent-color:var(--green)}output{font-weight:750;text-align:right;font-variant-numeric:tabular-nums}select{width:100%;font-size:1rem}input[type=checkbox]{accent-color:var(--green);width:20px;height:20px}.check{display:flex!important;gap:8px;min-height:44px;align-items:center}.viz{display:flex;gap:8px;align-items:stretch;margin:9px 0 12px}.node{flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:11px;background:#f0f6eb;text-align:center;font-size:.8rem}.node b{display:block;font-size:1.08rem}.arrow{align-self:center;color:var(--dim)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}.metric span,.metric small{display:block;color:var(--dim);font-size:.78rem}.metric strong{display:block;font-size:1.32rem;line-height:1.25;font-variant-numeric:tabular-nums}.metric .neg{color:var(--warn)}.insight{background:var(--mint);border-radius:12px;padding:10px 13px;margin:10px 0 14px}.insight b{color:var(--green)}.section{margin:16px 0 0}.compare{width:100%;border-collapse:collapse;font-size:.84rem;table-layout:fixed}.compare th,.compare td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:center}.compare th:first-child{text-align:left;width:35%}.compare tbody tr.active{background:var(--mint)}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}details{border-top:1px solid var(--line)}details p{margin:0 0 12px;color:var(--dim)}.apply{background:#faf0d9;padding:12px;border-radius:12px}.apply details{border-color:#e6d9ba}.apply h3,.apply p{margin-bottom:3px}.foot{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:15px}.foot button:disabled{opacity:.43;cursor:default}.meter{height:7px;border-radius:20px;background:#dfe6dc;overflow:hidden}.meter i{display:block;height:100%;background:#2b7553}.refs{font-size:.88rem;margin:12px 0 38px}.refs ul{padding-left:1.25em}.navtitle{display:none}.notes{width:100%;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:9px;background:white;font-size:16px;min-height:4.5em}.sourceflags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 7px}.sourceflags span{font-size:.73rem;border-radius:15px;background:var(--gold);padding:3px 8px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:680px){.layout{grid-template-columns:1fr;gap:11px;margin:12px 0}.rail .nav{grid-template-columns:1fr 1fr;gap:5px}.nav button{font-size:.78rem;padding:5px 7px;gap:4px}.nav .n{min-width:1.25em}.navtitle{display:block}.metric{padding:7px 8px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .btn{font-size:.86rem;padding:8px 10px}.card{border-radius:17px}.node{padding:6px 3px}.viz{gap:5px}header{padding:18px 0 21px}}
+@media print{.rail,.controls,.foot{display:none}.layout{display:block}header{background:white;color:black}header p{color:black}}
+.shelf-back{display:inline-flex;align-items:center;gap:6px;color:#255d52;font-size:12px;font-weight:750;text-decoration:none;padding:7px 10px;border:1px solid #dce2dc;border-radius:8px;background:#fff;white-space:nowrap;line-height:1.35}.shelf-back:hover{background:#e4eeea}.shelf-back:focus-visible{outline:2px solid #397b66;outline-offset:3px}@media print{.shelf-back{display:none!important}}:root{--paper:#f7f7f3;--white:#fff;--ink:#182424;--dim:#657170;--line:#dce2dc;--green:#255d52;--mint:#e4eeea;--gold:#f4edda}header{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);padding:22px 0 30px}header p{color:var(--dim)}header .eyebrow{color:var(--green);margin-top:18px}h1{font-size:clamp(2rem,6vw,3.1rem)}.card{border-radius:14px;box-shadow:none}.nav button,.btn,.metric,.controls{border-radius:9px}.controls{background:#eef3ee}.insight{border-radius:9px}.node{background:#f2f6f2}.rail .nav button{background:white}.rail .nav button[aria-current=step]{background:var(--green)}.meter i{background:var(--green)}</style></head>
+<body><header><div class="wrap"><a class="shelf-back" href="../../" aria-label="지식서가로 돌아가기">‹ 지식서가</a><div class="eyebrow">KNOWLEDGE LIBRARY / 회계 실험</div><h1>회계 조건 실험실</h1><p>같은 사건에서 조건을 하나씩 바꿔보세요. 숫자가 달라지는 경로를 따라가고, 막히는 개념만 그 자리에서 펼쳐볼 수 있습니다.</p></div></header>
+<main class="wrap"><div class="layout"><aside class="rail"><div id="progress" class="muted" aria-live="polite"></div><div class="meter"><i id="fill"></i></div><nav id="nav" class="nav" aria-label="실험 목록"></nav></aside><article class="card" id="card"></article></div>
+<details class="refs"><summary>실험의 출처와 적용 범위</summary><p>일반 회계 개념을 개념 순서로 재구성했습니다. 모든 숫자는 구조를 드러내기 위한 교육용 가상 사례입니다. 실제 회사 분석에는 세금·신용손실·배당·환율·연결조정 등이 영향을 줍니다.</p><ul><li><a href="https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/">IFRS 개념체계</a> · <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">IFRS 9 금융상품</a> · <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/">IFRS 10 연결재무제표</a></li><li><a href="https://www.ifrs.org/news-and-events/news/2018/04/ifrs-9-and-equity-investments/">IFRS 9 지분상품 FVOCI 해설</a> · <a href="https://www.ifrs.org/content/dam/ifrs/meetings/2014/june/iasb/conceptual-framework/ap10b-profit-or-loss-and-other-comprehensive-income.pdf#page=21">OCI 재분류 비교, 부록 B</a></li></ul></details></main>
+<noscript><p class="wrap">실험을 실행하려면 HTML을 자바스크립트를 지원하는 브라우저로 열어주세요. 파일 미리보기에서는 버튼이 작동하지 않을 수 있습니다.</p></noscript>
+<script>
+'use strict';
+const f=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const d=n=>n>0?'+'+f(n):n<0?'−'+f(-n):'0';
+const metric=(l,n,m='',signed=false)=>'<div class="metric"><span>'+l+'</span><strong class="'+(signed&&n<0?'neg':'')+'">'+(typeof n==='number'?(signed?d(n):f(n)):n)+'</strong>'+(m?'<small>'+m+'</small>':'')+'</div>';
+const stack=(...items)=>'<div class="metrics">'+items.join('')+'</div>';
+const viz=(...nodes)=>'<div class="viz">'+nodes.map(([l,t])=>'<div class="node">'+l+'<b>'+t+'</b></div>').join('<span class="arrow" aria-hidden="true">→</span>')+'</div>';
+const insight=(title,text)=>'<p class="insight"><b>'+title+'</b> '+text+'</p>';
+const classifications=['상각후원가','채권 FVOCI','FVTPL'];
+const compareNames=['채권 FVOCI','지정 주식 FVOCI','FVTPL'];
+const modelClass=(m,pass)=>pass?m:2;
+const bond=(c,p,i=5)=>({book:c===0?100:p,pl:i+(c===2?p-100:0),oci:c===1?p-100:0,cash:i});
+function sale(c,last,price,sold,transfer){
+ const delta=price-last, prior=last-100, all=price-100;
+ return {pl:c===0?(sold?all:0):c===2?delta:0,oci:c===0?delta-(sold?all:0):c===1?delta:0,
+  aoci:c===0?(sold?0:all):c===1?(sold&&transfer?0:all):0,cash:sold?price:0,asset:sold?0:price,
+  prevOCI:c===2?0:prior,prevPL:c===2?prior:0,transfer:c===1&&sold&&transfer?all:0,
+  rec:c===0&&sold?all:0};
+}
+const q=(title,body)=>[title,body];
+const field=(key,label,opts,mode='choice')=>({key,label,opts,mode});
+const range=(key,label,min,max,step=1)=>({key,label,min,max,step,mode:'range'});
+const guide=(question,answer)=>({question,answer});
+const experiments=[
+{
+ short:'장부와 경제적 가치', title:'가치가 오르면 장부도 오를까?', tag:'개념 경계', src:'회계 원리', lead:'A사의 장부상 자산은 1,000억, 부채는 600억입니다. 고객 재구매율이 높아져 미래 현금흐름 기대가 올라갑니다.',
+ assumption:'단위: 억 원. 별도의 회계 인식 사건이나 재측정 요건은 없다고 가정합니다. 기대 변화는 예시이며 기업가치 산식은 아닙니다.',
+ initial:{benefit:200}, controls:[range('benefit','미래 효익의 현재가치 추정 변화 (억 원)',-400,600,50)],
+ render:s=>viz(['장부상 자산','1,000'],['부채 차감','−600'],['장부 자본','400'])+stack(metric('경제적 가치 추정의 변화',s.benefit,'장부 밖 분석 가정',true),metric('장부 자본 변화',0,'별도 인식 사건 없음',true))+insight('그대로인 것:', '미래 효익에 대한 기대만 바꿨으므로 장부 자본은 400입니다. 장부는 인식된 자산·부채를 보여주며, 기업의 모든 가치를 재는 표가 아닙니다.'),
+ explain:[q('경제적 효익은 꼭 현금 유입인가요?','아닙니다. 비용 절감, 다른 자산과 결합해 생산하는 능력 등도 경제적 효익에 해당할 수 있습니다. IFRS에서 경제적 자원은 그런 효익을 낼 잠재력이 있는 권리입니다.'),q('장부가와 시장평가를 어떻게 구분하나요?','장부가에는 인식 기준과 측정 기준이 적용됩니다. 시장의 평가나 가치평가에서는 미래 현금흐름과 위험 등을 봅니다. 양자를 같은 수치로 해석하지 않습니다.')],
+ practice:guide('인수 검토 중 자체 구축한 고객 관계가 장부에 없다면 가치도 없다고 봐도 될까요?','그렇지 않습니다. 장부 미인식과 경제적 가치 0은 다릅니다. 고객 유지율, 반복 구매와 이탈률, 관련 이익과 현금흐름을 별도로 확인합니다.')
+},{
+ short:'순이익·OCI·자본거래',title:'순이익 1,000억인데 자본은 얼마나 늘었을까?',tag:'자본 연결표',src:'회계 원리',lead:'순이익 1,000억은 고정합니다. OCI, 증자, 배당을 바꿔 보고 어떤 숫자가 움직이는지 비교하세요.',
+ assumption:'단위: 억 원. 기초 자본 5,000억. 이 사례의 항목 외 자본 변동, 전기오류 수정 등은 없습니다.',
+ initial:{oci:-800,issue:0,div:0},controls:[range('oci','당기 OCI',-1200,800,100),range('issue','주주 출자',0,1000,100),range('div','당기에 인식한 배당',0,1000,100)],
+ render:s=>{let ci=1000+s.oci, change=ci+s.issue-s.div;return viz(['당기순이익','+1,000'],['OCI 더하기',d(s.oci)],['총포괄손익',d(ci)])+stack(metric('주주와의 거래',s.issue-s.div,'출자 − 배당',true),metric('장부 자본 변동',change,'총포괄손익 + 자본거래',true),metric('기말 자본',5000+change,'기초 자본 5,000 기준'))+insight('바뀌지 않는 것:', '출자와 배당은 자본을 움직이지만 당기순이익·OCI를 바꾸지 않습니다. 총포괄손익도 실제 주주가치 변동액은 아닙니다.');},
+ explain:[q('순이익·OCI는 자본의 어디로 가나요?','이 단순화 사례에서 순이익은 이익잉여금에 쌓입니다. OCI는 해당 항목의 누계액 등 자본에 반영됩니다. 당기 OCI는 기간 중 변동이고, OCI 누계액은 특정 시점 잔액입니다.'),q('OCI −800이면 본업이 나빠진 건가요?','OCI만으로는 모릅니다. 해외사업 환산, 금융자산 평가, 확정급여 재측정, 위험회피 등 항목별 원인과 반복성, 손익·현금으로 이어질 경로를 주석에서 확인하세요.')],
+ practice:guide('OCI가 −800인 상태에서 새 주식 발행으로 500억이 들어왔어요. 총포괄손익과 자본 변동은?','총포괄손익은 +200억 그대로, 자본 변동은 +700억입니다(배당 없음). 이 차이는 실적이 아니라 주주 출자입니다.')
+},{
+ short:'한 계약, 두 관점',title:'채권은 왜 투자자에게 자산일까?',tag:'관점 전환',src:'회계 원리',lead:'B사가 회사채를 발행하고 A사가 10억 원에 인수했습니다. 어느 쪽 장부를 볼지 바꿔보세요.',
+ assumption:'단위: 억 원. 발행액과 납입액은 10억, 발행 할인·비용은 생략합니다.',
+ initial:{side:0},controls:[field('side','어느 회사의 재무제표인가요?',['A사 · 투자자','B사 · 발행사'])],
+ render:s=>s.side===0?viz(['현금 지급','−10'],['원리금 받을 권리','금융자산 +10'])+stack(metric('금융자산(채권) 증가',10,'투자자 기준',true),metric('금융부채 증가',0,'이 계약으로는 없음',true))+insight('자산의 근거:', '채무상품이라는 이름은 발행자가 부담하는 의무를 가리킵니다. 보유자는 받을 권리가 있습니다.'):viz(['현금 수령','+10'],['원리금 지급 의무','금융부채 +10'])+stack(metric('현금 증가',10,'발행사 기준',true),metric('금융부채 증가',10,'원리금 지급 의무',true))+insight('부채의 근거:', '같은 계약에서 발행사는 갚을 의무를 부담합니다. 현금이 들어왔어도 발행 자체가 이익은 아닙니다.'),
+ explain:[q('금융자산에 금융부채가 포함되나요?','아닙니다. 금융상품은 계약을 가리킵니다. 한 당사자에게 금융자산이 생기고, 상대방에게 금융부채 또는 지분상품이 생길 수 있습니다.'),q('주식을 사면 양쪽 모두 금융부채인가요?','일반적인 보통주라면 투자자에게 금융자산, 발행사에 지분상품입니다. 투자자가 가지는 권리와 발행사가 부담하는 의무를 각각 봅니다.')],
+ practice:guide('회사가 은행에서 20억 원을 빌렸다면 같은 대출을 각자 어떻게 표시할까요?','회사는 금융부채 20억 원, 은행은 받을 권리인 금융자산 20억 원입니다. 회사의 현금 유입은 매출이 아닙니다.')
+},{
+ short:'채권 분류 실험',title:'같은 채권, 왜 세 가지 측정 방식이 필요할까?',tag:'조건 비교',src:'회계 원리',lead:'채권을 100에 샀고 이자 5를 받았습니다. 채권을 관리하는 사업모형과 계약 조건을 바꿔보세요.',
+ assumption:'액면 취득, 실효이자와 현금 이자 동일, 신용손실·환율·공정가치선택권 제외. 아래 숫자는 보유 중이며 매각하지 않은 시점입니다.',
+ initial:{model:1,sppi:0,price:110},
+ controls:[field('model','채권 포트폴리오 관리 방식',['계약 현금흐름 수취','수취와 매도 모두','매매·공정가치 관리'],'select'),field('sppi','계약상 현금흐름',['기본적인 원금·이자만 (SPPI 충족)','주가지수에 연동 (SPPI 미충족)'],'select'),range('price','결산일 채권 공정가치',70,140)],
+ render:s=>{let c=modelClass(s.model,s.sppi===0),b=bond(c,s.price);return viz(['취득','100'],['결산일 공정가치',f(s.price)],['회계 분류',classifications[c]])+stack(metric('장부금액',b.book,'채권 자산'),metric('당기손익',b.pl,'이자·평가 반영',true),metric('당기 OCI',b.oci,'기타포괄손익',true),metric('이자 현금 수취',b.cash,'예시상 고정',true))+insight('판단:',s.sppi?'이 계약은 SPPI를 충족하지 않아 사업모형과 무관하게 기본 분류는 FVTPL입니다. 숫자는 당기 현금수취 5라는 별개의 가정을 둔 비교입니다.':c===0?'가격이 바뀌어도 단순 시장가격 변동만으로 장부나 손익을 재평가하지 않습니다.':c===1?'장부에는 공정가치를 보여주고, 이자와 순수 가격 변동은 각각 당기손익과 OCI에 보여줍니다.':'팔지 않았어도 공정가치 변동이 당기손익에 들어갑니다. 미실현이라는 사실로 OCI 여부를 정하지 않습니다.');},
+ explain:[q('SPPI와 사업모형은 무엇을 보나요?','SPPI는 계약상 지급이 기본 대출과 유사한 원금·이자 지급뿐인지 봅니다. 사업모형은 개별 채권을 언제 팔고 싶은지가 아니라 자산 집단을 실제로 어떻게 관리하는지 봅니다.'),q('평가 주기가 서로 다른 건가요?','핵심은 결산 때 무엇으로 재느냐입니다. 공정가치 측정 두 모형은 결산일 공정가치로 잽니다. 상각후원가는 유효이자, 원금 상환, 신용손실 등으로 변하고 단순 시세를 따라가지 않습니다.'),q('왜 FVOCI가 필요한가요?','채권을 수취하고 매도하는 사업모형에서는 현재 공정가치와 이자·신용손실 정보가 모두 유용합니다. 이 모형은 장부에 공정가치를 표시하면서 순수 가격 변동을 당기손익과 구분합니다. 본업이라고 해서 무조건 당기손익, 본업이 아니라고 해서 OCI인 것은 아닙니다.')],
+ practice:guide('100에 사서 시세가 90으로 떨어졌고, 이자 5는 받았어요. 수취와 매도가 모두 목적이고 SPPI를 충족한다면?','장부 90, 당기손익 +5, 당기 OCI −10, 총포괄손익 −5입니다. 매각하지 않았으며 신용손실은 없다고 가정합니다.')
+},{
+ short:'같은 매각, 다른 손익',title:'100에 사서 112에 팔면 올해 이익은 12일까?',tag:'재분류 타임라인',src:'회계 원리',lead:'지난해 결산 가격은 110, 올해 가격은 112로 시작합니다. 가격은 그대로 두고 회계 분류나 매각 여부만 바꿔보세요.',
+ assumption:'분류별 요건을 충족하는 별개의 가상 자산을 비교합니다. 실제 회사가 매각 시점에 분류를 임의 변경할 수는 없습니다. 세금·이자·배당·신용손실·거래원가 제외.',
+ initial:{cls:0,last:110,price:112,sold:true,transfer:false},controls:[field('cls','분류',compareNames),range('last','작년 말 공정가치',70,140),range('price','올해 매각가 또는 결산일 공정가치',70,140),{key:'sold',label:'올해 매각했다',mode:'check'},{key:'transfer',label:'매각한 지정 주식의 OCI 누계를 이익잉여금으로 옮긴다',mode:'check',when:s=>s.cls===1&&s.sold}],
+ render:s=>{const a=sale(s.cls,s.last,s.price,s.sold,s.transfer);let rows=compareNames.map((n,j)=>{let v=sale(j,s.last,s.price,s.sold,false);return '<tr'+(j===s.cls?' class="active"':'')+'><th scope="row">'+n+'</th><td>'+d(v.pl)+'</td><td>'+d(v.oci)+'</td><td>'+d(v.pl+v.oci)+'</td></tr>';}).join('');return viz(['작년 취득','100'],['작년 말',f(s.last)],['올해 '+(s.sold?'매각':'결산'),f(s.price)])+stack(metric('올해 당기손익',a.pl,'작년 손익 '+d(a.prevPL),true),metric('올해 OCI',a.oci,'작년 OCI '+d(a.prevOCI),true),metric('올해 총포괄손익',a.pl+a.oci,'올해 가격 변화 '+d(s.price-s.last),true),metric('올해 매각 현금 유입',a.cash,'올해 신규 이익과는 다름',true),metric('기말 OCI 누계액',a.aoci,'이 사례 자산분만',true),metric('기말 투자자산',a.asset,'매각 후 제거'))+insight('지금 일어난 일:',s.cls===0&&s.sold?'올해 가격 변동 '+d(s.price-s.last)+'를 OCI에 먼저 반영하고 누적 금액 '+d(a.rec)+'를 당기손익으로 재분류합니다. OCI의 재분류 반대 효과는 '+d(-a.rec)+'입니다.':s.cls===1&&s.sold?(s.transfer?'OCI 누계 '+d(a.transfer)+'를 자본 안에서 이익잉여금으로 직접 옮겼습니다. 손익·당기 OCI·총자본은 그대로입니다.':'매각해도 누적 OCI는 당기손익으로 넘어가지 않습니다. 필요하면 자본 내에서 옮길 수 있습니다.'):(s.cls===2?'지난 기간 가격 변동은 지난 기간 손익에 이미 반영됐습니다. 올해는 올해 변화만 손익에 남습니다.':'아직 매각하지 않아 이번 가격 변동은 OCI에 남습니다.'))+'<table class="compare"><caption class="visually-hidden">같은 가격 경로에서 세 분류의 올해 결과 비교</caption><thead><tr><th scope="col">같은 사건</th><th scope="col">손익</th><th scope="col">OCI</th><th scope="col">총포괄</th></tr></thead><tbody>'+rows+'</tbody></table>';},
+ explain:[q('왜 현금 112가 올해 이익 112는 아닌가요?','기초에 이미 장부에 자산 110이 있었습니다. 매각은 자산을 현금으로 바꾸는 사건이고, 올해 새 가격변동은 2입니다. 손익에 12가 보이는 채권 FVOCI는 과거 OCI에 들어갔던 몫까지 옮겨 있기 때문입니다.'),q('채권 FVOCI에서 12가 두 번 잡히지는 않나요?','매각기 가격변동 +2를 OCI에 넣은 뒤 누적 12를 손익으로 옮깁니다. 따라서 매각기 OCI는 +2 −12 = −10, 손익 +12와 합쳐 총포괄손익은 +2입니다. 같은 이익이 새로 생긴 것이 아닙니다.'),q('주식 FVOCI에서 이익잉여금이 늘었는데 왜 순이익은 그대로죠?','자본 항목 사이 직접 이동은 손익계산서를 통과하지 않습니다. 비매매 목적의 적격 지분상품을 최초에 취소 불가능하게 FVOCI로 지정하면, 그 공정가치 변동은 매각 시에도 손익으로 재분류되지 않습니다. 배당의 회계처리는 이 사례에서 제외했습니다.')],
+ practice:guide('작년 말 110 그대로 올해 110에 매각해도 채권 FVOCI에 손익이 생기나요?','네. 당기손익 +10, 당기 OCI −10, 총포괄손익 0입니다. 가격 상승이 없었기 때문에 올해 늘어난 가치는 없고, 표시 위치만 달라졌습니다.')
+},{
+ short:'OCI 기사 검토',title:'같은 OCI 손실, 같은 결론을 내려도 될까?',tag:'단서 열기',src:'회계 원리',lead:'세 회사 모두 순이익 +1,000억, OCI −800억입니다. 숫자는 고정한 채 OCI 주석에서 어떤 원인이 나오는지만 바꿔보세요.',
+ assumption:'가상의 주석이며 원인이 하나라고 가정합니다. 주석과 재무제표를 보지 않고 배당여력·현금유출이나 실적을 단정하지 않습니다.',
+ initial:{clue:0},controls:[field('clue','주석에서 확인한 단서',['해외사업 환산','금융자산 평가','확정급여 재측정'])],
+ render:s=>{const clues=[['해외 자회사 재무제표를 원화로 환산하며 발생했습니다.','어느 통화와 지역에서 생겼는지, 순투자 위험회피가 있는지, 현지 실적 자체도 악화했는지 확인하세요.'],['보유 자산 가격이 하락했습니다.','채권인지 지정 주식인지, 금리 움직임인지 신용위험인지, 매각되면 어떤 표시 경로를 타는지 확인하세요.'],['퇴직급여채무 및 제도자산 재측정에서 발생했습니다.','할인율이나 보험수리적 가정, 제도자산 변동, 향후 현금 기여금 부담을 나눠 보세요.']];return stack(metric('당기순이익',1000,'억원',true),metric('당기 OCI',-800,'억원',true),metric('총포괄손익',200,'억원',true))+insight('공개된 단서:',clues[s.clue][0])+'<div class="apply"><details id="clueMore"><summary>다음 확인 자료 펼치기</summary><p>'+clues[s.clue][1]+'</p></details></div>';},
+ explain:[q('순이익은 본업 이익과 같나요?','아닙니다. 영업외 항목이나 금융자산 평가손익 등이 당기손익에 포함될 수 있습니다. 실무에서는 영업이익, 당기순이익, OCI를 따로 읽고 항목의 반복성을 검토합니다.')],
+ practice:guide('보고서에 “주주가치가 200억 증가했다”라고 써도 될까요?','“순이익 1,000억, OCI −800억으로 회계상 총포괄손익은 200억이었다”고 표현합니다. 실제 주주가치 증감은 미래 현금흐름과 위험의 변화까지 따로 판단해야 합니다.')
+},{
+ short:'지배주주 귀속',title:'연결 순이익이 같아도 지배주주 몫은 같을까?',tag:'보충 실험',src:'회계 원리',lead:'모회사 자체 순이익 60, 종속회사 순이익 40, 종속회사 OCI −20입니다. 단순화를 위해 모회사 자체 OCI는 0입니다. 지배력을 유지하는 범위에서 모회사 지분율만 바꿔보세요.',
+ assumption:'기중 지분 변동 거래를 보여주는 실험이 아닙니다. 처음부터 지분율이 서로 다른 가상 회사 비교입니다. 내부거래·취득 회계 조정·복잡한 권리 구조는 제외합니다.',
+ initial:{pct:80},controls:[range('pct','모회사의 종속회사 지분율 (%)',51,100)],
+ render:s=>{let x=s.pct/100;return viz(['모회사 손익','60'],['종속회사 손익','40'],['연결 순이익','100'])+stack(metric('지배기업 소유주 귀속 순이익',60+40*x,'60 + 종속회사 40 × 지분율'),metric('비지배지분 귀속 순이익',40*(1-x),'종속회사 40 × 나머지 지분율'),metric('지배기업 소유주 귀속 OCI',-20*x,'종속회사 OCI × 지분율',true),metric('지배기업 소유주 귀속 총포괄손익',60+20*x,'귀속 순이익 + 귀속 OCI'))+insight('그대로인 것:', '연결 순이익 100과 연결 OCI −20은 그대로입니다. 종속회사 실적을 통째로 연결한 후 누구에게 귀속되는지 나누는 구조입니다.');},
+ explain:[q('연결은 왜 40에 지분율을 먼저 곱하지 않나요?','지배하는 종속회사는 연결실체의 일부이므로 이 단순 사례에서 손익 40을 전액 포함합니다. 귀속 표시에서 비지배지분 몫을 나눕니다. 지분법은 별개의 회계처리입니다.')],
+ practice:guide('지분율 80%일 때 연결 순이익, 지배기업 소유주 귀속 순이익, 그들의 총포괄손익은?','각각 100, 92(60+32), 76(92−16)입니다. 80%를 연결 순이익 전체에 곱하면 모회사 자체 순이익에도 잘못 적용하게 됩니다.')
+}];
+const $=id=>document.getElementById(id);
+const KEY='accounting-lab-v1';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}};
+const saved=read();
+let index=Number.isInteger(saved.index)&&saved.index>=0&&saved.index<experiments.length?saved.index:0;
+let done=new Set(Array.isArray(saved.done)?saved.done.filter(i=>Number.isInteger(i)&&i>=0&&i<experiments.length):[]);
+let notes=saved.notes&&typeof saved.notes==='object'?saved.notes:{};
+const states=experiments.map(x=>({...x.initial}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({index,done:[...done],notes}));return true}catch(e){return false}};
+function showNav(){
+ $('nav').innerHTML=experiments.map((x,i)=>'<button type="button" data-nav="'+i+'" '+(index===i?'aria-current="step"':'')+'><span class="n">'+String(i+1).padStart(2,'0')+'</span><span>'+x.short+'</span>'+(done.has(i)?'<span class="done" aria-label="완료">✓</span>':'')+'</button>').join('');
+ $('progress').textContent='실험 진행 '+done.size+' / '+experiments.length;
+ $('fill').style.width=(100*done.size/experiments.length)+'%';
+}
+function control(c,s,n){
+ let id='ctl'+n, name='data-key="'+c.key+'"';
+ let w='<div class="field" id="wrap'+n+'">';
+ if(c.mode==='check')return w+'<label class="check" for="'+id+'"><input id="'+id+'" type="checkbox" '+name+(s[c.key]?' checked':'')+'> '+c.label+'</label></div>';
+ if(c.mode==='choice')return w+'<div class="field-title" id="'+id+'">'+c.label+'</div><div class="choices" role="group" aria-labelledby="'+id+'">'+c.opts.map((x,i)=>'<button type="button" class="btn" '+name+' data-pick="'+i+'" aria-pressed="false">'+x+'</button>').join('')+'</div></div>';
+ if(c.mode==='select')return w+'<label for="'+id+'">'+c.label+'</label><select id="'+id+'" '+name+'>'+c.opts.map((x,i)=>'<option value="'+i+'" '+(s[c.key]===i?'selected':'')+'>'+x+'</option>').join('')+'</select></div>';
+ return w+'<label for="'+id+'">'+c.label+'</label><div class="rangebox"><input id="'+id+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+s[c.key]+'" '+name+'><output for="'+id+'" id="out'+n+'"></output></div></div>';
+}
+function paint(reset=false){
+ const x=experiments[index],s=states[index];
+ x.controls.forEach((c,n)=>{
+  if(c.when)$('wrap'+n).hidden=!c.when(s);
+  if(c.mode==='choice')for(const el of $('controls').querySelectorAll('[data-key="'+c.key+'"]')){let on=Number(el.dataset.pick)===s[c.key];el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on))}
+  if(c.mode==='range'){ $('out'+n).textContent=f(s[c.key]);if(reset)$('ctl'+n).value=s[c.key]; }
+  if(reset&&c.mode==='check')$('ctl'+n).checked=s[c.key];
+  if(reset&&c.mode==='select')$('ctl'+n).value=s[c.key];
+ });
+ let clueOpen=!!$('clueMore')&&$('clueMore').open;
+ $('results').innerHTML=x.render(s);
+ if(clueOpen&&!reset&&$('clueMore'))$('clueMore').open=true;
+}
+function openCard(move=false){
+ showNav();
+ const x=experiments[index],s=states[index];
+ $('card').innerHTML='<div class="sourceflags"><span>실험 '+(index+1)+' / '+experiments.length+'</span><span>'+x.tag+'</span><span>'+x.src+'</span></div><h2 id="heading" tabindex="-1">'+x.title+'</h2><p class="lead">'+x.lead+'</p><p class="assume">'+x.assumption+'</p><div id="controls" class="controls">'+x.controls.map((c,n)=>control(c,s,n)).join('')+'</div><section id="results" aria-live="polite" aria-label="실험 결과"></section><section class="section"><h3>막히는 개념만 펼쳐보기</h3>'+x.explain.map(([t,b])=>'<details><summary>'+t+'</summary><p>'+b+'</p></details>').join('')+'</section><section class="section apply"><h3>다른 상황에 적용</h3><p>'+x.practice.question+'</p><details><summary>내 설명과 비교하기</summary><p>'+x.practice.answer+'</p></details></section><details class="section"><summary>내 말로 정리하기</summary><label class="visually-hidden" for="notes">이 실험에서 이해한 것</label><textarea id="notes" class="notes" maxlength="2000" placeholder="무엇이 달라졌고, 무엇은 그대로였나요?"></textarea><p class="muted" id="noteState">메모와 완료 표시는 이 브라우저에만 저장됩니다.</p></details><div class="foot"><button class="btn" type="button" data-act="previous" '+(index===0?'disabled':'')+'>이전</button><button class="btn" type="button" data-act="reset">조건 초기화</button><button class="btn primary" type="button" data-act="done" aria-pressed="'+done.has(index)+'">'+(done.has(index)?'✓ 완료':'실험 완료')+'</button><button class="btn" type="button" data-act="next" '+(index===experiments.length-1?'disabled':'')+'>다음</button></div>';
+ $('notes').value=typeof notes[index]==='string'?notes[index]:'';
+ paint(); if(move)$('heading').focus();
+}
+function go(i){if(i<0||i>=experiments.length)return;index=i;save();openCard(true);}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)go(Number(b.dataset.nav));});
+$('card').addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return;
+ if(el.dataset.pick!==undefined){states[index][el.dataset.key]=Number(el.dataset.pick);paint();return;}
+ switch(el.dataset.act){
+ case 'next':go(index+1);break;
+ case 'previous':go(index-1);break;
+ case 'reset':states[index]={...experiments[index].initial};paint(true);break;
+ case 'done':if(done.has(index))done.delete(index);else done.add(index);save();showNav();el.setAttribute('aria-pressed',String(done.has(index)));el.textContent=done.has(index)?'✓ 완료':'실험 완료';break;
+ }
+});
+$('card').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='notes'){notes[index]=el.value;if(!save())$('noteState').textContent='이 미리보기에서는 메모를 저장할 수 없습니다.';return;}
+ if(!el.dataset.key||el.type!=='range')return;
+ states[index][el.dataset.key]=Number(el.value);paint();
+});
+$('card').addEventListener('change',e=>{
+ const el=e.target;if(!el.dataset.key||el.type==='range')return;
+ states[index][el.dataset.key]=el.type==='checkbox'?el.checked:Number(el.value);paint();
+});
+openCard();
+</script>
+</body></html>
