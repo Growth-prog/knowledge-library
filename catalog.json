@@ -33,6 +33,61 @@
         "연결",
         "조건실험"
       ]
+    },
+    {
+      "id": "accounting-finance",
+      "kind": "book",
+      "title": "회계와 자본효율성",
+      "category": "재무·회계",
+      "description": "경제적 가치에서 OCI·금융상품·연결회계·ROE·ROIC까지. 15개 단원, 34문항과 수치 실습.",
+      "cover": "회계와 자본효율성",
+      "added": "2026-12-22",
+      "path": "books/accounting-finance/",
+      "tags": [
+        "회계",
+        "OCI",
+        "IFRS",
+        "ROE",
+        "ROIC",
+        "자본배분"
+      ]
+    },
+    {
+      "id": "medical-device",
+      "kind": "book",
+      "title": "의료기기 산업과 인허가",
+      "category": "산업·기술",
+      "description": "FDA·식약처의 규제 원리, 임상 근거, 특허와 보험상환을 연결하는 공개용 일반 학습실.",
+      "cover": "의료기기 인허가",
+      "added": "2026-12-22",
+      "path": "books/medical-device/",
+      "tags": [
+        "의료기기",
+        "FDA",
+        "임상",
+        "510(k)",
+        "PMA",
+        "보험"
+      ]
+    },
+    {
+      "id": "pe-ib",
+      "kind": "book",
+      "title": "한국 PE·IB 생태계 지도",
+      "category": "투자·M&A",
+      "description": "자금과 거래의 구조, 대표 공개 거래, 주요 인물과 42개 운용사·자문사 백과.",
+      "cover": "한국 PE · IB",
+      "added": "2026-12-22",
+      "path": "books/pe-ib/",
+      "tags": [
+        "PE",
+        "IB",
+        "M&A",
+        "사모펀드",
+        "부티크",
+        "자문",
+        "2026.12.11"
+      ]
     }
   ]
 }
