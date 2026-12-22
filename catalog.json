@@ -16,6 +16,23 @@
         "검색",
         "이용법"
       ]
+    },
+    {
+      "id": "accounting-lab",
+      "kind": "book",
+      "title": "회계 조건 실험실",
+      "category": "재무·회계",
+      "description": "7개 가상 실험으로 금융자산 평가, 자본변동과 연결·귀속을 이해합니다.",
+      "cover": "회계 조건 실험실",
+      "added": "2026-12-22",
+      "path": "books/accounting-lab/",
+      "tags": [
+        "회계",
+        "FVOCI",
+        "FVTPL",
+        "연결",
+        "조건실험"
+      ]
     }
   ]
 }
